@@ -1,0 +1,35 @@
+# Changelog
+
+## 2026-02-06
+- Add `/Users/vosslab/nsh/escape-game/snake_textual.py`, a terminal snake game built with the `textual` package.
+- Implement keyboard controls (arrows or WASD), pause/resume, restart, score tracking, wall/self collision handling, and random food placement.
+- Render an ASCII board with a timed game loop suitable for running directly in a terminal UI.
+- Add colorized board rendering for borders, field tiles, snake segments, food, and interior walls.
+- Grow the playable field after each food pickup until it reaches the current terminal size limits.
+- Add interior seed walls at game start and expand wall segments as snake length increases.
+- Add bad food (`x`) alongside good food (`*`): bad food shortens snake length while keeping game speed unchanged.
+- Tune pacing: start with a slower tick rate and make field growth expand faster after good food.
+- Adjust board rendering aspect ratio (wider cells) so vertical and horizontal movement feel closer in speed.
+- Make field growth percentage-based relative to terminal size, so wide terminals grow left/right faster than top/bottom.
+- Anchor the game UI to a fixed top-left position so field growth no longer appears to shift on screen.
+- Default to an easier food spawn mode where good and bad food avoid touching walls when safe cells exist.
+- Change room growth to expand from the center over a fixed world so existing walls keep position and hidden walls appear as bounds expand.
+- Add a start menu with difficulty selection (`easy`, `medium`, `hard`) and mode-specific food/wall challenge settings.
+- Add `argparse` difficulty selection via CLI (`--difficulty easy|medium|hard`); if omitted, the start menu is shown.
+- Fix wall layout so all modes show interior seed walls at game start, with additional wall segments appearing as growth continues.
+- Fix checkerboard field colors to stay phase-locked to the visible room so expansions do not invert light/dark green tiles.
+- Center the game UI in the terminal at startup instead of anchoring it to the top-left corner.
+- Add `pytest` unit and smoke coverage for snake playfield logic in `/Users/vosslab/nsh/escape-game/tests/test_snake_textual.py`.
+- Populate `/Users/vosslab/nsh/escape-game/tests/conftest.py` to add repo/test paths to `sys.path`, fixing `ModuleNotFoundError` for `snake_textual` in direct pytest runs.
+- Add a playfield regression test that verifies floor checkerboard coloring stays stable across room growth.
+- Add a wall-stability regression test and keep world wall coordinates fixed during growth within a run.
+- Refactor snake code into `/Users/vosslab/nsh/escape-game/snake_game/` modules (`app.py`, `cli.py`, `constants.py`) and keep `/Users/vosslab/nsh/escape-game/snake_textual.py` as a thin entrypoint.
+- Split large snake tests into focused modules: `/Users/vosslab/nsh/escape-game/tests/test_snake_modes.py`, `/Users/vosslab/nsh/escape-game/tests/test_snake_playfield_growth.py`, and `/Users/vosslab/nsh/escape-game/tests/test_snake_food_and_tick.py`.
+- Anchor floor checkerboard coloring to world coordinates so existing cells keep their color identity as the room grows.
+- Rebalance difficulty presets: easy uses only good food with 1-2 initial walls and slow speed, medium uses both foods with 2-3 initial walls and slow speed, hard uses both foods with 3-4 initial walls and medium speed.
+- Balance room growth so vertical expansion continues to occur (not only horizontal growth) when both dimensions can still increase.
+- Add level-based progression with per-level good-food goals, an exit gate (`E`) that unlocks after meeting the goal, and automatic advance to the next randomized arena on gate entry.
+- Add pytest coverage for exit-gate unlock and level advancement in `/Users/vosslab/nsh/escape-game/tests/test_snake_food_and_tick.py`.
+- Add persistent achievements in `/Users/vosslab/nsh/escape-game/snake_achievements.json`, including tracked totals for good food eaten, longest snake length, and levels completed.
+- Add achievement helper module `/Users/vosslab/nsh/escape-game/snake_game/achievements.py` and achievement tests in `/Users/vosslab/nsh/escape-game/tests/test_snake_achievements.py`.
+- Expand achievements to include the full milestone set (food totals, longest-snake tiers, level-clear tiers, speed runner, untouchable, risk taker, wall dancer, marathon, no pause, comeback, perfection) with persistent stat tracking and unlock evaluation.
