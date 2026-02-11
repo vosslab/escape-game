@@ -1,8 +1,24 @@
 {
   "stats": {
-    "best_length": 3,
-    "levels_completed": 0,
-    "total_good_food": 0
+    "best_length": 9,
+    "levels_completed": 1,
+    "levels_completed_after_comeback": 0,
+    "levels_completed_fast": 1,
+    "levels_completed_with_risky_bad_food": 0,
+    "levels_completed_without_bad_food": 1,
+    "levels_completed_without_pause": 1,
+    "perfect_levels_completed": 0,
+    "ticks_survived": 219,
+    "total_bad_food": 0,
+    "total_good_food": 9,
+    "wall_adjacent_ticks": 77
   },
-  "unlocked": []
+  "unlocked": [
+    "first_bite",
+    "clear_level_1",
+    "speed_runner",
+    "untouchable",
+    "no_pause",
+    "wall_dancer"
+  ]
 }
